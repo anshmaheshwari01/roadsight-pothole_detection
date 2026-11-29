@@ -75,6 +75,10 @@ img { max-width: 100%; }
 :root[data-theme="dark"] .btn-secondary:hover { background: #223241; color: #ffffff; }
 :root[data-theme="dark"] .nav a:not(.btn):hover { color: #9cc9e8; }
 :root[data-theme="dark"] .back-to-top:hover { background: #262d36; color: #ffffff; }
+:root[data-theme="dark"] tr.clickable:hover, :root[data-theme="dark"] tr.clickable:focus-visible { background: #262d36; }
+:root[data-theme="dark"] thead th, :root[data-theme="dark"] thead { background: #232a33; color: #e8e6e1; }
+:root[data-theme="dark"] tbody tr { background: #1d232b; }
+:root[data-theme="dark"] tbody tr:hover { background: #262d36; }
 :root[data-theme="dark"] input, :root[data-theme="dark"] textarea, :root[data-theme="dark"] select { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
 
 
