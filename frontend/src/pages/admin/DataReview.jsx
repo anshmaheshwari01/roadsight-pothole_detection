@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import BoxEditor from "../../components/BoxEditor.jsx";
+import SecureImage from "../../components/SecureImage.jsx";
 import { Empty, Loading, Notice, PageHead } from "../../components/ui.jsx";
-import { absolute, api, downloadFile } from "../../lib/api.js";
+import { absolute, api, downloadFile, fetchBlobUrl } from "../../lib/api.js";
 import { fmtTime } from "../../lib/severity.js";
 import { usePageTitle } from "../../lib/usePageTitle.js";
 
@@ -41,6 +42,31 @@ export default function DataReview() {
 
   const current = list && list.length ? list[Math.min(idx, list.length - 1)] : null;
   const currentId = current ? current.id : null;
+
+  // The editor needs a picture it can load, so the picture is fetched with the login token first.
+  const [pictureUrl, setPictureUrl] = useState(null);
+  useEffect(() => {
+    setPictureUrl(null);
+    if (!current || !current.image_url) return undefined;
+    let alive = true;
+    let made = null;
+    const ctrl = new AbortController();
+    fetchBlobUrl(current.image_url, ctrl.signal)
+      .then((u) => {
+        made = u;
+        if (alive) setPictureUrl(u);
+        else URL.revokeObjectURL(u);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+      ctrl.abort();
+      if (made) URL.revokeObjectURL(made);
+    };
+    // reload only when the picture under review changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentId]);
+
   useEffect(() => {
     setBoxes(current ? plain(current.predicted_boxes) : []);
     setConfirmReject(false);
@@ -180,14 +206,18 @@ export default function DataReview() {
           <div className="strip" role="list" aria-label="Photos waiting for review">
             {list.map((s, i) => (
               <button type="button" role="listitem" key={s.id} className={i === Math.min(idx, list.length - 1) ? "on" : ""} onClick={() => setIdx(i)} aria-label={`Photo ${s.id}`}>
-                {s.image_url ? <img src={absolute(s.image_url)} alt="" loading="lazy" /> : <span>#{s.id}</span>}
+                {s.image_url ? <SecureImage path={s.image_url} alt="" loading="lazy" /> : <span>#{s.id}</span>}
               </button>
             ))}
           </div>
           <div className="review">
             <div>
               {current.image_url ? (
-                <BoxEditor src={absolute(current.image_url)} width={current.width} height={current.height} boxes={boxes} onChange={setBoxes} original={plain(current.predicted_boxes)} />
+                pictureUrl ? (
+                  <BoxEditor src={pictureUrl} width={current.width} height={current.height} boxes={boxes} onChange={setBoxes} original={plain(current.predicted_boxes)} />
+                ) : (
+                  <Loading what="Loading the picture" />
+                )
               ) : (
                 <Notice kind="warn">The picture file is missing.</Notice>
               )}
