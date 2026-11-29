@@ -1,28 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://REPLACE-WITH-YOUR-DOMAIN/</loc>
+    <loc>https://roadsight-pothole-detection.vercel.app/</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://REPLACE-WITH-YOUR-DOMAIN/register</loc>
+    <loc>https://roadsight-pothole-detection.vercel.app/register</loc>
     <lastmod>2026-11-25</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://REPLACE-WITH-YOUR-DOMAIN/contact</loc>
+    <loc>https://roadsight-pothole-detection.vercel.app/contact</loc>
     <lastmod>2026-11-25</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://REPLACE-WITH-YOUR-DOMAIN/privacy</loc>
+    <loc>https://roadsight-pothole-detection.vercel.app/privacy</loc>
     <lastmod>2026-11-25</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://REPLACE-WITH-YOUR-DOMAIN/terms</loc>
+    <loc>https://roadsight-pothole-detection.vercel.app/terms</loc>
     <lastmod>2026-11-25</lastmod>
     <priority>0.3</priority>
   </url>

@@ -5,4 +5,4 @@ Disallow: /auth/
 Disallow: /admin/
 Disallow: /files/
 
-Sitemap: https://REPLACE-WITH-YOUR-DOMAIN/sitemap.xml
+Sitemap: https://roadsight-pothole-detection.vercel.app/sitemap.xml
