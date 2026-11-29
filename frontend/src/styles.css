@@ -60,7 +60,16 @@ img { max-width: 100%; }
 .faq summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .faq p { margin: 8px 0 0; }
 :root[data-theme="dark"] { --bg: #14181d; --surface: #1d232b; --ink: #e8e6e1; --muted: #a6adb6; --line: #323a44; --line-strong: #4a5462; --accent: #6fb0dc; --accent-dark: #9cc9e8; --accent-soft: #223241; --warn-bg: #3a3118; --warn-line: #6b5a25; --err-bg: #3d1f1c; --err-line: #7a3b35; --ok-bg: #1d3327; --ok-line: #2f5a41; }
-:root[data-theme="dark"] .site-header, :root[data-theme="dark"] .appbar { background: var(--surface); }
+:root[data-theme="dark"] .site-header, :root[data-theme="dark"] .appbar { background: #1d232b; color: #e8e6e1; }
+:root[data-theme="dark"] .appbar .btn-quiet, :root[data-theme="dark"] .theme-toggle { color: #e8e6e1; border-color: #6b7580; background: #262d36; }
+:root[data-theme="dark"] .panel, :root[data-theme="dark"] .stat, :root[data-theme="dark"] .empty, :root[data-theme="dark"] .spec, :root[data-theme="dark"] .card { background: #1d232b; color: #e8e6e1; border-color: #323a44; }
+:root[data-theme="dark"] h1, :root[data-theme="dark"] h2, :root[data-theme="dark"] h3, :root[data-theme="dark"] h4 { color: #f2f0eb; }
+:root[data-theme="dark"] .muted, :root[data-theme="dark"] .hint, :root[data-theme="dark"] .small { color: #b5bcc5; }
+:root[data-theme="dark"] .btn-secondary { background: #1d232b; color: #9cc9e8; border-color: #6fb0dc; }
+:root[data-theme="dark"] .tablewrap, :root[data-theme="dark"] table { background: #1d232b; color: #e8e6e1; }
+:root[data-theme="dark"] th, :root[data-theme="dark"] td { color: #e8e6e1; border-color: #323a44; }
+:root[data-theme="dark"] .tag-status { color: #e8e6e1; background: #262d36; border-color: #4a5462; }
+:root[data-theme="dark"] .cookie-banner { background: #0b0f14; }
 :root[data-theme="dark"] input, :root[data-theme="dark"] textarea, :root[data-theme="dark"] select { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
 
 
