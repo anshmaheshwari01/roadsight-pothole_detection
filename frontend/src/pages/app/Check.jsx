@@ -347,7 +347,7 @@ export default function Check() {
           <label className="check">
             <input type="checkbox" checked={share} onChange={(e) => setShare(e.target.checked)} />
             <span>
-              Share {isVideo ? "frames of this video" : "this photo"} to help improve RoadSight. Administrators will review it and may add it to a
+              Share {isVideo ? "frames of this video" : "this photo"} to help improve RoadSight Pothole Detection. Administrators will review it and may add it to a
               dataset used to test and train the detector. Nothing is shared unless you tick this box. See the <Link to="/privacy">privacy policy</Link>.
             </span>
           </label>

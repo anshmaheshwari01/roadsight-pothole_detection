@@ -35,7 +35,7 @@ export default function Contact() {
     <div className="container page">
       <div className="narrow">
         <h1>Contact us</h1>
-        <p>Questions about RoadSight AI? Write to us, or email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
+        <p>Questions about RoadSight Pothole Detection? Write to us, or email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
         {status.kind ? <Notice kind={status.kind}>{status.text}</Notice> : null}
         <form onSubmit={submit}>
           <Field id="contact-name" label="Name">

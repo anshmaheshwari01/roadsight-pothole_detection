@@ -22,7 +22,7 @@ export default function Home() {
           <div>
             <h1>Find potholes in photos, videos and live camera feeds.</h1>
             <p className="lead">
-              RoadSight AI draws a box around each pothole it finds, scores how severe it looks, and saves a report with the
+              RoadSight Pothole Detection draws a box around each pothole it finds, scores how severe it looks, and saves a report with the
               picture and the GPS position, so that someone can review it and get it repaired.
             </p>
             <div className="btn-row">
@@ -159,19 +159,19 @@ export default function Home() {
         <Faq
           items={[
             {
-              q: "What does RoadSight AI do?",
-              a: "RoadSight AI finds potholes in photos, videos and live camera feeds. It draws a box around each pothole, scores its severity and saves a report with the GPS position.",
+              q: "What does RoadSight Pothole Detection do?",
+              a: "RoadSight Pothole Detection finds potholes in photos, videos and live camera feeds. It draws a box around each pothole, scores its severity and saves a report with the GPS position.",
             },
             {
-              q: "Where is RoadSight AI located?",
-              a: "RoadSight AI is a college project from India, made by Ansh Maheshwari and Agraj Pachauri.",
+              q: "Where is RoadSight Pothole Detection located?",
+              a: "RoadSight Pothole Detection is a college project from India, made by Ansh Maheshwari and Agraj Pachauri.",
             },
             {
-              q: "Who is RoadSight AI for?",
-              a: "RoadSight AI is for people who report road damage, such as road teams, students and citizens in India. Users aged 15 and above can create an account.",
+              q: "Who is RoadSight Pothole Detection for?",
+              a: "RoadSight Pothole Detection is for people who report road damage, such as road teams, students and citizens in India. Users aged 15 and above can create an account.",
             },
             {
-              q: "How do I contact RoadSight AI?",
+              q: "How do I contact RoadSight Pothole Detection?",
               a: "Use the contact page on this site, or email anshmaheshwari0112@gmail.com.",
             },
           ]}

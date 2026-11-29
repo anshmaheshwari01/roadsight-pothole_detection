@@ -76,7 +76,7 @@ export function PublicLayout() {
       <ConsentNotice />
       <a
         className="whatsapp-float"
-        href="https://wa.me/918287239022?text=Hello%20RoadSight%20AI"
+        href="https://wa.me/918287239022?text=Hello%20RoadSight%20Pothole%20Detection"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with us on WhatsApp"

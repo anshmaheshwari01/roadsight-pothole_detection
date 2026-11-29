@@ -92,7 +92,7 @@ export default function Register() {
               </Field>
               <label className="checkbox">
                 <input type="checkbox" checked={parentConsent} onChange={(e) => setParentConsent(e.target.checked)} required />
-                My parent or guardian has read the privacy policy and agrees that I may use RoadSight AI.
+                My parent or guardian has read the privacy policy and agrees that I may use RoadSight Pothole Detection.
               </label>
             </div>
           ) : null}
