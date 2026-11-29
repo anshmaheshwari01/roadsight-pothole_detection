@@ -70,6 +70,11 @@ img { max-width: 100%; }
 :root[data-theme="dark"] th, :root[data-theme="dark"] td { color: #e8e6e1; border-color: #323a44; }
 :root[data-theme="dark"] .tag-status { color: #e8e6e1; background: #262d36; border-color: #4a5462; }
 :root[data-theme="dark"] .cookie-banner { background: #0b0f14; }
+:root[data-theme="dark"] .tabs a:hover, :root[data-theme="dark"] .tabs a:focus-visible { background: #262d36; color: #ffffff; }
+:root[data-theme="dark"] .btn-quiet:hover, :root[data-theme="dark"] .btn-quiet:focus-visible { background: #262d36; color: #ffffff; border-color: #6b7580; }
+:root[data-theme="dark"] .btn-secondary:hover { background: #223241; color: #ffffff; }
+:root[data-theme="dark"] .nav a:not(.btn):hover { color: #9cc9e8; }
+:root[data-theme="dark"] .back-to-top:hover { background: #262d36; color: #ffffff; }
 :root[data-theme="dark"] input, :root[data-theme="dark"] textarea, :root[data-theme="dark"] select { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
 
 
