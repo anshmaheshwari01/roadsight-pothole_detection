@@ -1,0 +1,32 @@
+# RoadSight Pothole Detection
+
+> A college project by Ansh Maheshwari and Agraj Pachauri. It detects potholes in photos, videos and live camera feeds in India, scores their severity, and saves reports with GPS positions.
+
+## What it does
+
+- Checks a photo or video for potholes and draws a box around each one.
+- Scores each pothole's severity (low, medium or high) with a heatmap.
+- Saves reports with the picture and GPS position, shown on a map and a list.
+- Live camera mode counts each pothole once as it passes.
+
+## Who it is for
+
+Road teams, students and citizens in India who want to record road damage. Users must be at least 15 years old to create an account.
+
+## Pages
+
+- Home: https://roadsight-pothole-detection.vercel.app/
+- Sign in and create an account: https://roadsight-pothole-detection.vercel.app/login
+- Contact: https://roadsight-pothole-detection.vercel.app/contact
+- Privacy policy: https://roadsight-pothole-detection.vercel.app/privacy
+- Terms and conditions: https://roadsight-pothole-detection.vercel.app/terms
+
+## Limits
+
+- It misses some potholes, especially small, distant ones, and in dark or foggy conditions.
+- It can mark things that are not potholes.
+- It is not a safety system. Do not use it while driving.
+
+## Contact
+
+Email: anshmaheshwari0112@gmail.com
