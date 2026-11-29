@@ -73,7 +73,7 @@ async def security_headers(request, call_next):
 
 app.add_middleware(CORSMiddleware, allow_origins=config.ALLOWED_ORIGINS + extra_origins(),
                    allow_methods=["GET", "POST", "PATCH", "OPTIONS"],
-                   allow_headers=["Authorization", "Content-Type"])
+                   allow_headers=["Authorization", "Content-Type", "ngrok-skip-browser-warning"])
 app.include_router(auth_router)        # /auth/register, /auth/login, /auth/admin/login, /auth/me
 app.include_router(admin_router)       # /admin/overview, /admin/users, /admin/audit (admins only)
 START_TIME = time.time()

@@ -25,7 +25,7 @@ function messageOf(body, status) {
 }
 
 export async function api(path, { method = "GET", json, form, signal, raw = false } = {}) {
-  const headers = {};
+  const headers = { "ngrok-skip-browser-warning": "true" };   // lets requests through ngrok's free-plan warning page
   const token = getToken();
   if (token) headers.Authorization = "Bearer " + token;
   let body;
