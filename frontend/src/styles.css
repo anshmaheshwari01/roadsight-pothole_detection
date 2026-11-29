@@ -3,11 +3,11 @@
   --bg: #f5f4f0;
   --surface: #ffffff;
   --ink: #1c2127;
-  --muted: #5d6670;
+  --muted: #4a525c;
   --line: #d9d6cf;
   --line-strong: #b9b4a9;
-  --accent: #1f5f8b;
-  --accent-dark: #174a6d;
+  --accent: #1a527a;
+  --accent-dark: #123c5a;
   --accent-soft: #e5eef4;
   --bar: #1c2127;
   --low: #2f7d4f;
@@ -38,9 +38,9 @@ img { max-width: 100%; }
 .small { font-size: 0.875rem; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-.cookie-banner { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: var(--ink); color: #f5f4f0; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
-.cookie-banner p { margin: 0; font-size: 0.9rem; }
-.cookie-banner a { color: #f5f4f0; }
+.cookie-banner { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: #111820; color: #ffffff; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.cookie-banner p { margin: 0; font-size: 0.9rem; color: #ffffff; }
+.cookie-banner a { color: #9cc9e8; }
 .parent-consent { border-left: 3px solid var(--accent); padding-left: 12px; margin-bottom: 16px; }
 .checkbox { display: flex; gap: 8px; align-items: flex-start; font-size: 0.95rem; }
 .whatsapp-float { position: fixed; right: 20px; bottom: 20px; z-index: 40; background: #25d366; color: #0b2b16; padding: 12px 16px; border-radius: 999px; font-weight: 600; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,0.25); }
@@ -230,7 +230,7 @@ tr.clickable:hover td { background: #faf9f6; }
 .hero { padding: 56px 0 40px; }
 .hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: start; }
 .hero h1 { font-size: 2.7rem; max-width: 16em; }
-.hero .lead { font-size: 1.15rem; color: #38414a; max-width: 34em; }
+.hero .lead { font-size: 1.15rem; color: #2b333b; max-width: 34em; }
 .spec { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px 20px; }
 .spec h2 { font-size: 1rem; font-family: var(--sans); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
 .spec ul { margin: 0; padding-left: 1.1em; }
