@@ -6,14 +6,7 @@ import ConsentNotice from "./ConsentNotice.jsx";
 import { ScrollProgress, ThemeToggle } from "./Extras.jsx";
 
 export function Mark() {
-  return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <rect width="32" height="32" rx="6" fill="#1c2127" />
-      <ellipse cx="16" cy="17" rx="10" ry="7" fill="#f5f4f0" />
-      <ellipse cx="16" cy="17.5" rx="7" ry="4.6" fill="#1c2127" />
-      <path d="M4.5 9.5 L10 12.5 M27.5 8.5 L22 12" stroke="#d9a21b" strokeWidth="2" strokeLinecap="round" fill="none" />
-    </svg>
-  );
+  return <img className="site-logo" src="/logo.png" alt="" aria-hidden="true" width="40" height="40" />;
 }
 
 export function Wordmark({ to = "/" }) {

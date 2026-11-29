@@ -97,7 +97,7 @@ img { max-width: 100%; }
 /* header and footer */
 .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
 .site-header .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; flex-wrap: wrap; }
-.wordmark { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-family: var(--serif); font-weight: 600; font-size: 1.15rem; white-space: nowrap; }
+.site-logo { width: 40px; height: 40px; object-fit: contain; border-radius: 6px; background: #ffffff; flex-shrink: 0; } align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-family: var(--serif); font-weight: 600; font-size: 1.15rem; white-space: nowrap; }
 .wordmark svg { width: 28px; height: 28px; display: block; }
 .nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .nav a:not(.btn) { color: var(--ink); text-decoration: none; }
