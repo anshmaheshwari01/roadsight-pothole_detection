@@ -243,11 +243,28 @@ export default function Live() {
   }
 
   const running = phase === "running";
+  const stageRef = useRef(null);
+  const [isFull, setIsFull] = useState(false);
+
+  useEffect(() => {
+    const onChange = () => setIsFull(Boolean(document.fullscreenElement));
+    document.addEventListener("fullscreenchange", onChange);
+    return () => document.removeEventListener("fullscreenchange", onChange);
+  }, []);
+
+  function toggleFullscreen() {
+    if (document.fullscreenElement) {
+      document.exitFullscreen?.();
+    } else {
+      stageRef.current?.requestFullscreen?.();
+    }
+  }
+
   return (
     <>
       <PageHead title="Live camera">Mount the phone and open this page on it. Do not hold or handle the phone while driving.</PageHead>
       {error ? <Notice kind="error">{error}</Notice> : null}
-      <div className="stage">
+      <div className="stage" ref={stageRef}>
         <canvas ref={canvasRef} />
         {!running ? (
           <div className="msg">
@@ -260,6 +277,9 @@ export default function Live() {
           </div>
         ) : null}
         {banner ? <div className="banner">Pothole ahead</div> : null}
+        <button type="button" className="btn btn-small btn-quiet fullscreen-btn" onClick={toggleFullscreen}>
+          {isFull ? "Exit full screen" : "Full screen"}
+        </button>
       </div>
       <video ref={videoRef} playsInline muted style={{ display: "none" }} />
       <div className="btn-row" style={{ margin: "14px 0" }}>

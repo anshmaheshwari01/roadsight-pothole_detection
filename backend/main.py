@@ -43,7 +43,7 @@ for sub in ("original", "annotated"):
 app = FastAPI(title="RoadSight AI", docs_url=None if PRODUCTION else "/docs", redoc_url=None,
               openapi_url=None if PRODUCTION else "/openapi.json")
 
-HEAVY_PER_MINUTE = 60            # picture or live frames per address per minute (about 1 per second)
+HEAVY_PER_MINUTE = 900           # picture or live frames per address per minute (live camera sends several per second)
 _heavy_hits = {}
 _heavy_lock = threading.Lock()
 
