@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import ReportDetail from "../../components/ReportDetail.jsx";
+import SecureImage from "../../components/SecureImage.jsx";
 import { Loading, Notice, PageHead, StatusTag, TierTag } from "../../components/ui.jsx";
 import { absolute, api } from "../../lib/api.js";
 import { fmtNum, fmtTime } from "../../lib/severity.js";
@@ -127,7 +128,7 @@ export default function Users() {
                   {reports.map((r) => (
                     <tr key={r.id} className="clickable" onClick={() => setOpen(r)}>
                       <td>
-                        <img className="thumb" src={absolute(r.annotated_url)} alt={`Report ${r.id}`} loading="lazy" />
+                        <SecureImage className="thumb" path={r.annotated_url} alt={`Report ${r.id}`} loading="lazy" />
                       </td>
                       <td>#{r.id}</td>
                       <td>{fmtTime(r.created_at)}</td>

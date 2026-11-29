@@ -3,6 +3,7 @@ import { absolute, api, withQuery } from "../lib/api.js";
 import { HEAT_SCHEMES } from "../lib/heatStops.js";
 import { STATUSES, STATUS_LABEL, fmtNum, fmtTime, hasGps, tierOf, TIER_LABEL } from "../lib/severity.js";
 import { Notice, StatusTag, TierTag } from "./ui.jsx";
+import SecureImage from "./SecureImage.jsx";
 
 export default function ReportDetail({ report, onClose, onChanged, canEdit }) {
   const [scheme, setScheme] = useState("turbo");
@@ -54,11 +55,11 @@ export default function ReportDetail({ report, onClose, onChanged, canEdit }) {
         </div>
         <div className="pictures">
           <figure>
-            <img src={absolute(report.original_url)} alt="Original photo" />
+            <SecureImage path={report.original_url} alt="Original photo" />
             <figcaption>Original</figcaption>
           </figure>
           <figure>
-            <img src={absolute(report.annotated_url)} alt="Photo with boxes around the potholes" />
+            <SecureImage path={report.annotated_url} alt="Photo with boxes around the potholes" />
             <figcaption>With boxes</figcaption>
           </figure>
           {report.heatmap_url ? (

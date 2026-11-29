@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { BarList } from "../../components/charts.jsx";
 import ReportDetail from "../../components/ReportDetail.jsx";
+import SecureImage from "../../components/SecureImage.jsx";
 import { Empty, Loading, Notice, PageHead, Stat, StatusTag, TierTag } from "../../components/ui.jsx";
 import { absolute, api } from "../../lib/api.js";
 import { useAuth } from "../../lib/auth.jsx";
@@ -114,7 +115,7 @@ export default function Dashboard() {
                 {reports.slice(0, 6).map((r) => (
                   <tr key={r.id} className="clickable" onClick={() => setOpen(r)}>
                     <td>
-                      <img className="thumb" src={absolute(r.annotated_url)} alt={`Report ${r.id}`} />
+                      <SecureImage className="thumb" path={r.annotated_url} alt={`Report ${r.id}`} loading="lazy" />
                     </td>
                     <td>#{r.id}</td>
                     <td>{fmtTime(r.created_at)}</td>
