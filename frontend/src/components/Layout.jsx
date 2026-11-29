@@ -148,6 +148,7 @@ export function AppShell() {
             >
               Sign out
             </button>
+            <ThemeToggle />
           </div>
         </div>
       </div>
