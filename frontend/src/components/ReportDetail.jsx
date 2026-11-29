@@ -64,9 +64,9 @@ export default function ReportDetail({ report, onClose, onChanged, canEdit }) {
           </figure>
           {report.heatmap_url ? (
             <figure>
-              <img
+              <SecureImage
                 alt="Heatmap of the detections"
-                src={absolute(withQuery(report.heatmap_url, `scheme=${scheme}&mode=${mode}&opacity=${opacity}`))}
+                path={withQuery(report.heatmap_url, `scheme=${scheme}&mode=${mode}&opacity=${opacity}`)}
               />
               <figcaption>Heatmap ({mode === "severity" ? "severity" : "confidence"})</figcaption>
             </figure>
