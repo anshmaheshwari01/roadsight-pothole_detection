@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RoadSight AI - phone camera</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #111; color: #ddd;
+               font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  #wrap { position: relative; height: 100%; display: flex; align-items: center; justify-content: center; }
+  canvas { max-width: 100%; max-height: 100%; background: #000; }
+  #banner { position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+            background: rgba(30, 30, 30, 0.85); color: #ffcc66; padding: 8px 16px; border-radius: 18px;
+            font-size: 15px; opacity: 0; transition: opacity 0.4s; pointer-events: none; white-space: nowrap; }
+  #banner.show { opacity: 1; }
+  #count { position: absolute; top: 10px; right: 10px; background: rgba(0, 0, 0, 0.55); color: #fff;
+           padding: 6px 12px; border-radius: 12px; font-size: 14px; }
+  #count b { font-size: 22px; color: #ffb347; }
+  #status { position: absolute; left: 10px; bottom: 78px; font-size: 12px; color: #aaa;
+            background: rgba(0, 0, 0, 0.45); padding: 3px 8px; border-radius: 8px; }
+  #bar { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+         display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap;
+         background: rgba(0, 0, 0, 0.55); }
+  button { font-size: 16px; padding: 10px 20px; border-radius: 22px; border: 0; background: #2f6fed; color: #fff; }
+  button.stop { background: #555; }
+  button.small { background: #444; padding: 8px 14px; font-size: 14px; }
+  label { font-size: 14px; display: flex; gap: 6px; align-items: center; }
+  #msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+         text-align: center; padding: 30px; line-height: 1.5; color: #bbb; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="view"></canvas>
+  <div id="msg">Tap Start, allow the camera, and point the phone at the road.<br>
+    Keep the phone mounted. Do not handle it while driving.</div>
+  <div id="banner">Pothole ahead</div>
+  <div id="count">Potholes counted <b id="n">0</b></div>
+  <div id="status"></div>
+  <div id="gps" style="position:absolute;left:10px;bottom:52px;font-size:12px;color:#aaa;background:rgba(0,0,0,0.45);padding:3px 8px;border-radius:8px;">GPS: off</div>
+  <div id="bar">
+    <button id="toggle">Start</button>
+    <button id="reset" class="small">Reset count</button>
+    <label><input type="checkbox" id="saveBox"> Save reports</label>
+  </div>
+</div>
+<video id="cam" playsinline muted autoplay style="display:none"></video>
+
+<script>
+// ---- settings you can change ----
+const SEND_WIDTH = 640;      // width of the picture sent to the laptop
+const MIN_GAP_MS = 150;      // at least this long between pictures (about 6 per second at most)
+// The laptop decides when a pothole counts: it tracks each pothole and counts it once,
+// after it has been seen in a few pictures in a row (set LIVE_MIN_TRACK in backend/config.py).
+const GPS_MAX_AGE_MS = 5000;   // if the last GPS fix is older than this, send no location rather than a stale one
+// ---------------------------------
+
+const SESSION = ((new URLSearchParams(location.search)).get('s') || 'demo').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 30) || 'demo';
+const cam = document.getElementById('cam');
+const view = document.getElementById('view');
+const ctx = view.getContext('2d');
+const banner = document.getElementById('banner');
+const statusEl = document.getElementById('status');
+const msg = document.getElementById('msg');
+const toggle = document.getElementById('toggle');
+const saveBox = document.getElementById('saveBox');
+const nEl = document.getElementById('n');
+const gpsEl = document.getElementById('gps');
+let lastPos = null, geoWatchId = null;
+
+let running = false, stream = null, audioCtx = null, wakeLock = null, bannerTimer = null;
+let boxes = [], sentW = SEND_WIDTH;
+
+function setStatus(t) { statusEl.textContent = t; }
+
+function setGps(t) { gpsEl.textContent = 'GPS: ' + t; }
+
+function startGps() {
+  if (!navigator.geolocation) { setGps('not supported by this browser'); return; }
+  setGps('waiting for a fix...');
+  geoWatchId = navigator.geolocation.watchPosition(
+    (pos) => {
+      lastPos = pos;
+      setGps(pos.coords.latitude.toFixed(5) + ', ' + pos.coords.longitude.toFixed(5)
+        + ' (±' + Math.round(pos.coords.accuracy) + 'm)');
+    },
+    (err) => { setGps('unavailable (' + err.message + ') - detection still works without it'); },
+    { enableHighAccuracy: true, maximumAge: 2000, timeout: 10000 }
+  );
+}
+
+function stopGps() {
+  if (geoWatchId !== null) navigator.geolocation.clearWatch(geoWatchId);
+  geoWatchId = null; lastPos = null;
+  setGps('off');
+}
+
+function currentGps() {
+  // returns {lat, lon} only if we have a recent-enough fix, otherwise null (meaning: send no location)
+  if (!lastPos || Date.now() - lastPos.timestamp > GPS_MAX_AGE_MS) return null;
+  return { lat: lastPos.coords.latitude, lon: lastPos.coords.longitude };
+}
+
+function beep() {
+  if (!audioCtx) return;
+  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = 'sine'; o.frequency.value = 880; g.gain.value = 0.0001;
+  o.connect(g); g.connect(audioCtx.destination);
+  const t = audioCtx.currentTime;
+  g.gain.exponentialRampToValueAtTime(0.08, t + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
+  o.start(t); o.stop(t + 0.27);
+}
+
+function alertUser(text) {
+  banner.textContent = text;
+  banner.classList.add('show');
+  clearTimeout(bannerTimer);
+  bannerTimer = setTimeout(() => banner.classList.remove('show'), 1800);
+  beep();
+  if (navigator.vibrate) navigator.vibrate(120);   // works on Android Chrome only
+}
+
+function draw() {
+  if (!running) return;
+  if (cam.videoWidth) {
+    if (view.width !== cam.videoWidth) { view.width = cam.videoWidth; view.height = cam.videoHeight; }
+    ctx.drawImage(cam, 0, 0, view.width, view.height);
+    const k = view.width / sentW;
+    ctx.lineWidth = Math.max(2, view.width / 300);
+    ctx.font = Math.max(12, Math.round(view.width / 45)) + 'px sans-serif';
+    for (const b of boxes) {
+      ctx.strokeStyle = '#ffb347'; ctx.fillStyle = '#ffb347';
+      ctx.strokeRect(b.x1 * k, b.y1 * k, (b.x2 - b.x1) * k, (b.y2 - b.y1) * k);
+      const tag = (b.id !== null && b.id !== undefined ? '#' + b.id + ' ' : '') + b.confidence.toFixed(2);
+      ctx.fillText(tag, b.x1 * k + 3, Math.max(14, b.y1 * k - 4));
+    }
+  }
+  requestAnimationFrame(draw);
+}
+
+function frameToBlob() {
+  const w = SEND_WIDTH, h = Math.round(SEND_WIDTH * cam.videoHeight / cam.videoWidth);
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  c.getContext('2d').drawImage(cam, 0, 0, w, h);
+  return new Promise(res => c.toBlob(res, 'image/jpeg', 0.7));
+}
+
+async function send(blob) {
+  const form = new FormData();
+  form.append('file', blob, 'frame.jpg');
+  form.append('session', SESSION);
+  form.append('save', saveBox.checked ? 'true' : 'false');
+  const gps = currentGps();
+  if (gps) { form.append('lat', gps.lat); form.append('lon', gps.lon); }
+  const r = await fetch('/live/frame', { method: 'POST', body: form });
+  if (!r.ok) throw new Error('server answered ' + r.status);
+  return r.json();
+}
+
+async function loop() {
+  while (running) {
+    const started = performance.now();
+    try {
+      if (cam.videoWidth) {
+        const data = await send(await frameToBlob());
+        boxes = data.detections; sentW = data.image_width;
+        nEl.textContent = data.unique_potholes;
+        if (data.new_potholes > 0) alertUser('Pothole ahead');
+        setStatus(Math.round(performance.now() - started) + ' ms per round trip, ' + data.boxes_now + ' box(es), session ' + SESSION +
+                  (data.report_id ? ', report #' + data.report_id + ' saved' : ''));
+      }
+    } catch (e) {
+      boxes = [];
+      setStatus('connection problem: ' + e.message);
+      await new Promise(r => setTimeout(r, 1000));
+    }
+    const spent = performance.now() - started;
+    if (spent < MIN_GAP_MS) await new Promise(r => setTimeout(r, MIN_GAP_MS - spent));
+  }
+}
+
+async function start() {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+  } catch (e) {
+    msg.textContent = 'Camera not available: ' + e.message +
+      ' (the page must be opened over https, or on localhost, and camera access must be allowed).';
+    return;
+  }
+  cam.srcObject = stream;
+  await cam.play();
+  startGps();
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();     // the tap on Start allows sound
+  try { if (navigator.wakeLock) wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
+  msg.style.display = 'none';
+  running = true; boxes = [];
+  toggle.textContent = 'Stop'; toggle.className = 'stop';
+  requestAnimationFrame(draw);
+  loop();
+}
+
+function stop() {
+  running = false;
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  if (wakeLock) { wakeLock.release(); wakeLock = null; }
+  stopGps();
+  toggle.textContent = 'Start'; toggle.className = '';
+  msg.style.display = 'flex';
+  setStatus('');
+}
+
+async function resetCount() {
+  try { await fetch('/live/reset?session=' + SESSION, { method: 'POST' }); } catch (e) {}
+  nEl.textContent = '0'; boxes = [];
+}
+
+toggle.addEventListener('click', () => (running ? stop() : start()));
+document.getElementById('reset').addEventListener('click', resetCount);
+</script>
+</body>
+</html>

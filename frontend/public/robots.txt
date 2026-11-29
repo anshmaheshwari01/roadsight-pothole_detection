@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /app/
+Disallow: /auth/
+Disallow: /admin/
+Disallow: /files/
+
+Sitemap: https://REPLACE-WITH-YOUR-DOMAIN/sitemap.xml

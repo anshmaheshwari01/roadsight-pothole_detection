@@ -1,0 +1,10 @@
+# ByteTrack settings tuned for our live feed, where pictures arrive slowly (about 2-5 per second,
+# not 25-30 fps like normal video) and the phone keeps moving between pictures. The defaults assume
+# objects barely move frame to frame; ours move more, so matching needs to be more tolerant.
+tracker_type: bytetrack
+track_high_thresh: 0.35   # matches our 0.4 detection cutoff (default 0.5 was silently dropping some boxes)
+track_low_thresh: 0.1
+new_track_thresh: 0.45
+track_buffer: 30
+match_thresh: 0.5         # was 0.8: boxes can now overlap much less and still count as the same pothole
+fuse_score: true

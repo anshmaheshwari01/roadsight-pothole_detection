@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoadSight AI - coordinator view</title>
+<style>
+  :root { --bg: #14171c; --card: #1f242c; --text: #e8eaed; --muted: #9aa0a6; --accent: #ffb347; --ok: #6bd18a; --warn: #e8b84a; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, Segoe UI, Roboto, sans-serif; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; border-bottom: 1px solid #2b313a; }
+  h1 { font-size: 20px; margin: 0; }
+  #conn { font-size: 14px; color: var(--muted); }
+  #conn.live { color: var(--ok); }
+  main { display: grid; grid-template-columns: 1fr 340px; gap: 16px; padding: 16px 20px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  #picture { background: #000; border-radius: 10px; min-height: 300px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  #picture img { max-width: 100%; max-height: 78vh; display: block; }
+  #wait { color: var(--muted); padding: 40px; text-align: center; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card { background: var(--card); border-radius: 10px; padding: 12px 14px; }
+  .card.big { grid-column: 1 / 3; }
+  .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .value { font-size: 28px; font-weight: 600; margin-top: 2px; }
+  .big .value { font-size: 56px; color: var(--accent); }
+  h2 { font-size: 14px; color: var(--muted); margin: 18px 0 6px; font-weight: 500; }
+  ul { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow: auto; }
+  li { background: var(--card); border-radius: 8px; padding: 8px 12px; margin-bottom: 6px; font-size: 14px; display: flex; justify-content: space-between; }
+  button { background: #2f3742; color: var(--text); border: 0; border-radius: 8px; padding: 8px 14px; font-size: 14px; margin-top: 12px; cursor: pointer; }
+  small { color: var(--muted); display: block; margin-top: 12px; line-height: 1.4; }
+</style>
+</head>
+<body>
+<header>
+  <h1>RoadSight AI - live view <span id="sess" style="color:var(--muted);font-weight:400"></span></h1>
+  <div id="conn">waiting for the phone ...</div>
+</header>
+<main>
+  <section id="picture"><div id="wait">Open /phone on the phone and tap Start.<br>The live picture will appear here.</div><img id="live" alt="" style="display:none"></section>
+  <aside>
+    <div class="cards">
+      <div class="card big"><div class="label">Unique potholes counted</div><div class="value" id="uniq">0</div></div>
+      <div class="card"><div class="label">Boxes now</div><div class="value" id="boxes">0</div></div>
+      <div class="card"><div class="label">Frames</div><div class="value" id="frames">0</div></div>
+      <div class="card"><div class="label">Reports saved</div><div class="value" id="saved">0</div></div>
+      <div class="card"><div class="label">Pictures per second</div><div class="value" id="fps">0</div></div>
+    </div>
+    <h2>New potholes (latest first)</h2>
+    <ul id="events"></ul>
+    <button id="reset">Reset count</button>
+    <small>The count is approximate: a pothole is counted once its track has lasted a few pictures, and one pothole can sometimes get a second number if it is hidden for a moment. Model: <span id="model"></span></small>
+  </aside>
+</main>
+<script>
+const S = ((new URLSearchParams(location.search)).get('s') || 'demo').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 30) || 'demo';
+document.getElementById('sess').textContent = '(session ' + S + ')';
+const live = document.getElementById('live'), wait = document.getElementById('wait');
+const $ = id => document.getElementById(id);
+
+function refreshImage() {
+  const im = new Image();
+  im.onload = () => { live.src = im.src; live.style.display = 'block'; wait.style.display = 'none'; setTimeout(refreshImage, 100); };
+  im.onerror = () => setTimeout(refreshImage, 600);
+  im.src = '/live/latest.jpg?session=' + S + '&t=' + Date.now();
+}
+
+async function refreshStats() {
+  try {
+    const d = await (await fetch('/live/stats?session=' + S)).json();
+    $('uniq').textContent = d.unique_potholes; $('boxes').textContent = d.boxes_now;
+    $('frames').textContent = d.frames; $('saved').textContent = d.saved_reports; $('fps').textContent = d.fps;
+    $('model').textContent = d.model;
+    const receiving = d.seconds_since_last_frame !== null && d.seconds_since_last_frame < 3;
+    $('conn').textContent = receiving ? 'receiving from the phone' : (d.exists ? 'phone paused' : 'waiting for the phone ...');
+    $('conn').className = receiving ? 'live' : '';
+    $('events').innerHTML = d.events.map(e => '<li><span>' + e.time + '  pothole #' + e.id + '</span><span>' + e.confidence.toFixed(2) + '</span></li>').join('');
+  } catch (e) { $('conn').textContent = 'cannot reach the laptop server'; $('conn').className = ''; }
+  setTimeout(refreshStats, 500);
+}
+
+$('reset').addEventListener('click', async () => {
+  try { await fetch('/live/reset?session=' + S, { method: 'POST' }); } catch (e) {}
+  live.style.display = 'none'; wait.style.display = 'block';
+});
+
+refreshImage(); refreshStats();
+</script>
+</body>
+</html>

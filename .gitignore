@@ -1,0 +1,43 @@
+# ---- secrets: never commit ----
+backend/.env
+.env
+.env.*
+!.env.example
+!frontend/.env.example
+
+# ---- local data, databases, uploads ----
+backend/roadsight.db
+backend/roadsight.db-*
+backend/storage/
+data/
+weights/
+outputs/
+notebooks/.ipynb_checkpoints/
+
+# ---- model files (large; keep them out of git) ----
+models/
+*.pt
+*.onnx
+*.engine
+
+# ---- python ----
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# ---- node / build ----
+node_modules/
+frontend/dist/
+frontend_old/node_modules/
+
+# ---- editor / OS ----
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---- logs and reports ----
+*.log
+*.csv
