@@ -78,7 +78,8 @@ img { max-width: 100%; }
 :root[data-theme="dark"] tr.clickable:hover td, :root[data-theme="dark"] tr.clickable:focus-visible td { background: #262d36 !important; color: #ffffff; }
 :root[data-theme="dark"] th { background: #232a33 !important; color: #e8e6e1; }
 :root[data-theme="dark"] td { background: #1d232b; color: #e8e6e1; }
-:root[data-theme="dark"] thead th, :root[data-theme="dark"] thead { background: #232a33; color: #e8e6e1; }
+:root[data-theme="dark"] .hero .lead, :root[data-theme="dark"] .section p, :root[data-theme="dark"] .section li, :root[data-theme="dark"] .features p, :root[data-theme="dark"] .steps p, :root[data-theme="dark"] .prose p, :root[data-theme="dark"] .prose li, :root[data-theme="dark"] .faq p, :root[data-theme="dark"] .cta p, :root[data-theme="dark"] .spec li { color: #d6d3cc !important; }
+:root[data-theme="dark"] .hero .lead { color: #d6d3cc !important; }
 :root[data-theme="dark"] tbody tr { background: #1d232b; }
 :root[data-theme="dark"] tbody tr:hover { background: #262d36; }
 :root[data-theme="dark"] input, :root[data-theme="dark"] textarea, :root[data-theme="dark"] select { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
