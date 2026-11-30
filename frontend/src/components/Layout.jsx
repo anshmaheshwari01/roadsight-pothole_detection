@@ -6,7 +6,7 @@ import ConsentNotice from "./ConsentNotice.jsx";
 import { ScrollProgress, ThemeToggle } from "./Extras.jsx";
 
 export function Mark() {
-  return <img className="site-logo" src="/logo.png" alt="" aria-hidden="true" width="40" height="40" />;
+  return <img className="site-logo" src="/logo-96.png?v=3" alt="" aria-hidden="true" width="38" height="38" />;
 }
 
 export function Wordmark({ to = "/" }) {
