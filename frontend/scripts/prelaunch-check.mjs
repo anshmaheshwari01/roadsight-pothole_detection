@@ -34,9 +34,9 @@ function hexToHsl(hex) {
 const RULES = [
   { id: "em-dash", re: /\u2014/, msg: "em dash", exts: [".js", ".jsx", ".css", ".html", ".svg", ".txt"] },
   { id: "emoji", re: /\p{Extended_Pictographic}/u, msg: "emoji", exts: [".js", ".jsx", ".html", ".svg"] },
-  { id: "gradient", re: /(linear|radial|conic)-gradient/i, msg: "gradient", exts: [".css", ".jsx", ".js", ".html"] },
-  { id: "pill", re: /border-radius:\s*(\d{2,}px|\d+rem)/i, msg: "large border radius", exts: [".css"], test: (m) => parseFloat(m[1]) >= 30 || (m[1].endsWith("rem") && parseFloat(m[1]) >= 1.9) },
-  { id: "motion", re: /@keyframes|IntersectionObserver|animation-timeline|scroll-behavior:\s*smooth|parallax|framer-motion|\bAOS\b|mousemove|cursor:\s*url/i, msg: "animation or cursor effect", exts: [".css", ".jsx", ".js", ".html"] },
+  // The 2026-11-30 redesign allows gradients, round buttons, scroll reveals and smooth scroll.
+  // Still banned: effects that follow the cursor or hijack it, and heavy animation libraries.
+  { id: "motion", re: /animation-timeline|parallax|framer-motion|\bAOS\b|mousemove|cursor:\s*url/i, msg: "cursor effect or animation library", exts: [".css", ".jsx", ".js", ".html"] },
   { id: "made-with", re: /made with|built with|powered by|generated (by|with)|created with (claude|ai|lovable|bolt|v0|replit)/i, msg: "'made with' style tag", exts: [".jsx", ".js", ".html", ".css", ".svg"] },
   { id: "placeholder", re: /lorem ipsum|\bTODO\b|\bFIXME\b|example\.com|your@email|coming soon/i, msg: "placeholder text", exts: [".jsx", ".js", ".html"] },
 ];

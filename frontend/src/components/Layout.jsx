@@ -1,12 +1,13 @@
-import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { SITE } from "../config.js";
 import { useAuth } from "../lib/auth.jsx";
 import ConsentNotice from "./ConsentNotice.jsx";
-import { ScrollProgress, ThemeToggle } from "./Extras.jsx";
+import Planet from "./Planet.jsx";
+import { ScrollProgress, ThemeToggle, useReveal } from "./Extras.jsx";
 
 export function Mark() {
-  return <img className="site-logo" src="/logo-96.png?v=3" alt="" aria-hidden="true" width="38" height="38" />;
+  return <img className="site-logo" src="/logo-96.png?v=3" alt="" aria-hidden="true" width="34" height="34" />;
 }
 
 export function Wordmark({ to = "/" }) {
@@ -20,9 +21,13 @@ export function Wordmark({ to = "/" }) {
 
 export function PublicLayout() {
   const { user } = useAuth();
+  const { pathname } = useLocation();
+  useReveal([pathname]);
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
+      <Planet />
+      <div className="page-wrap">
       <header className="site-header">
         <ScrollProgress />
         <div className="container">
@@ -66,6 +71,7 @@ export function PublicLayout() {
           </nav>
         </div>
       </footer>
+      </div>
       <ConsentNotice />
       <a
         className="whatsapp-float"

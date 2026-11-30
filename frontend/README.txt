@@ -16,7 +16,7 @@ Before launch, edit src/config.js
   person has read src/pages/Legal.jsx (privacy policy and terms). npm run prelaunch fails until then.
 
 What npm run prelaunch checks
-  em dashes, emoji, gradients, large rounded corners, purple colours, animation and cursor effects,
+  em dashes, emoji, purple colours, cursor effects,
   "made with" tags, placeholder text, the favicon files, the privacy and terms routes, and config.js.
   It also prints a checklist for what a program cannot judge (copy, photos, real devices, the domain).
 
