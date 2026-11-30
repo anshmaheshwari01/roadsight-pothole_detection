@@ -42,14 +42,28 @@ export default function Home() {
               )}
             </div>
           </div>
-          <aside className="spec" aria-label="What a report contains">
-            <h2>What a report contains</h2>
+          <aside className="report-card" aria-label="What a report contains">
+            <div className="rc-head">
+              <h2>What a report contains</h2>
+            </div>
             <ul>
               <li>The original photo, the same photo with boxes, and a heatmap of the detections.</li>
               <li>The GPS position, when the phone shares it.</li>
               <li>A severity score and a low, medium or high tier.</li>
               <li>A status that moves from detected to verified, assigned and repaired.</li>
             </ul>
+            <div className="route" aria-hidden="true">
+              <div className="route-label">The route a report takes</div>
+              <ol>
+                <li className="done">Detected</li>
+                <li className="leg" />
+                <li>Verified</li>
+                <li className="leg" />
+                <li>Assigned</li>
+                <li className="leg" />
+                <li>Repaired</li>
+              </ol>
+            </div>
           </aside>
         </div>
       </section>
